@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
     <title><%= content_for(:title) || "Swexe Team3" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,12 +24,23 @@
   </head>
 
   <body>
-    <% if notice.present? %>
-     <p style="color: green;"><%= notice %></p>
-    <% end %>
-    <% if alert.present? %>
-     <p style="color: red;"><%= alert %></p>
-    <% end %>
-    <%= yield %>
+    <header class="site-header">
+      <div class="container header-inner">
+        <%= link_to "まちの防災ラリー", root_path, class: "site-name" %>
+        <nav aria-label="メインメニュー">
+          <%= link_to "施設一覧", facilities_path %>
+          <%= link_to "進捗", rally_path if logged_in? && respond_to?(:rally_path) %>
+        </nav>
+      </div>
+    </header>
+    <main class="container main-content">
+      <% if notice.present? %>
+        <p class="flash flash-notice" role="status"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="flash flash-alert" role="alert"><%= alert %></p>
+      <% end %>
+      <%= yield %>
+    </main>
   </body>
 </html>

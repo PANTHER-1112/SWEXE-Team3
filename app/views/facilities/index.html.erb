@@ -1,15 +1,21 @@
+<% content_for :title, "防災施設一覧 | まちの防災ラリー" %>
 <h1>防災施設一覧</h1>
+<p>施設を選んで、どんな災害に備える場所なのか見てみよう。</p>
 
-<ul>
-  <% @facilities.each do |facility| %>
-    <li>
-      <%= link_to facility.name, facility_path(facility) %>
-      （<%= facility.category.name %> / <%= facility.category.disaster_type %>）
-      <% if @stamped_facility_ids.include?(facility.id) %>
-        <span>【スタンプ獲得済み】</span>
-      <% end %>
-    </li>
-  <% end %>
-</ul>
+<% if @facilities.empty? %>
+  <p class="panel">表示できる施設はまだありません。</p>
+<% else %>
+  <ul class="card-list">
+    <% @facilities.each do |facility| %>
+      <li class="panel facility-card">
+        <h2><%= link_to facility.name, facility_path(facility) %></h2>
+        <p><%= facility.category.name %> / <span class="badge"><%= facility.category.disaster_type %></span></p>
+        <% if @stamped_facility_ids.include?(facility.id) %>
+          <span class="badge badge-earned">スタンプ獲得済み</span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
 
 <p><%= link_to "トップへ戻る", root_path %></p>
