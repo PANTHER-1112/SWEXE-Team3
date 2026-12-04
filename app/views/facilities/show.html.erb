@@ -1,17 +1,29 @@
-<h1><%= @facility.name %></h1>
-
-<p>カテゴリ：<%= @facility.category.name %>（<%= @facility.category.disaster_type %>）</p>
-<p>住所：<%= @facility.address %></p>
-<p><%= @facility.description %></p>
-
-<% if logged_in? %>
-  <% if @is_stamped %>
-    <p>ステータス：スタンプ獲得済み</p>
-  <% else %>
-    <p>ステータス：未獲得</p>
-  <% end %>
-<% else %>
-  <p>スタンプを集めるにはトップ画面からニックネームを入力してください。</p>
-<% end %>
-
+<% content_for :title, "#{@facility.name} | まちの防災ラリー" %>
 <p><%= link_to "施設一覧へ戻る", facilities_path %></p>
+
+<article class="panel">
+  <h1><%= @facility.name %></h1>
+  <p><%= @facility.category.name %> / <span class="badge"><%= @facility.category.disaster_type %></span></p>
+  <% if @facility.address.present? %>
+    <p>住所：<%= @facility.address %></p>
+  <% end %>
+  <h2>どんな施設？</h2>
+  <p><%= @facility.description %></p>
+</article>
+
+<section class="panel">
+  <h2>スタンプ</h2>
+  <% if logged_in? %>
+    <% if @is_stamped %>
+      <p class="badge badge-earned">ステータス：スタンプ獲得済み</p>
+    <% else %>
+      <p>ステータス：未獲得</p>
+      <% if respond_to?(:facility_stamp_log_path) %>
+        <%= button_to "チェックインする", facility_stamp_log_path(@facility), method: :post, class: "button" %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p>スタンプを集めるにはトップ画面からニックネームを入力してください。</p>
+    <%= link_to "トップへ戻る", root_path, class: "button button-secondary" %>
+  <% end %>
+</section>

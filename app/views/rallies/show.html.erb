@@ -1,29 +1,35 @@
-<h1>スタンプラリー進捗状況</h1>
+<% content_for :title, "スタンプラリーの進捗 | まちの防災ラリー" %>
+<h1>スタンプラリーの進捗</h1>
 
-<p>
-  獲得数：<%= @progress[:stamped_count] %> / <%= @progress[:total_count] %>
-  （残り <%= @progress[:remaining_count] %> か所・達成率 <%= @progress[:completion_rate] %>%）
-</p>
-
-<% if @progress[:completed] %>
-  <p>全施設のスタンプを獲得しました！</p>
-<% end %>
-
-<ul>
-  <% @facilities.each do |facility| %>
-    <li>
-      <%= link_to facility.name, facility_path(facility) %>
-      （<%= facility.category.name %>／<%= facility.category.disaster_type %>）
-      <% if @stamped_facility_ids.include?(facility.id) %>
-        - スタンプ獲得済み
-      <% else %>
-        - 未獲得
-      <% end %>
-    </li>
+<section class="panel" aria-labelledby="progress-heading">
+  <h2 id="progress-heading">達成率 <%= @progress.fetch(:completion_rate) %>%</h2>
+  <progress value="<%= @progress.fetch(:completion_rate) %>" max="100" aria-labelledby="progress-heading"></progress>
+  <dl class="progress-stats">
+    <div><dt>全施設</dt><dd><%= @progress.fetch(:total_count) %>件</dd></div>
+    <div><dt>獲得済み</dt><dd><%= @progress.fetch(:stamped_count) %>件</dd></div>
+    <div><dt>あと</dt><dd><%= @progress.fetch(:remaining_count) %>件</dd></div>
+  </dl>
+  <% if @progress.fetch(:completed) %>
+    <p class="badge badge-earned">全施設のスタンプを集めました！</p>
   <% end %>
-</ul>
+</section>
 
-<p>
-  <%= link_to "防災施設一覧を見る", facilities_path %> |
-  <%= link_to "トップ画面へ戻る", root_path %>
-</p>
+<section aria-labelledby="rally-facilities-heading">
+  <h2 id="rally-facilities-heading">施設ごとのスタンプ</h2>
+  <% if @facilities.empty? %>
+    <p class="panel">表示できる施設はまだありません。</p>
+  <% else %>
+    <ul class="card-list">
+      <% @facilities.each do |facility| %>
+        <li class="panel facility-card">
+          <h3><%= link_to facility.name, facility_path(facility) %></h3>
+          <% if @stamped_facility_ids.include?(facility.id) %>
+            <span class="badge badge-earned">獲得済み</span>
+          <% else %>
+            <span class="badge">未獲得</span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

@@ -1,15 +1,24 @@
-<h1>まちのインフラを知る防災学習アプリ</h1>
+<section class="panel hero">
+  <h1>まちのインフラを知る防災学習アプリ</h1>
+  <p>地域の避難所や給水拠点を調べて、訪れた施設のスタンプを集めよう。</p>
+  <div class="actions">
+    <%= link_to "防災施設を見る", facilities_path, class: "button" %>
+    <%= link_to "災害別マップ", map_path, class: "button button-secondary" if respond_to?(:map_path) %>
+    <%= link_to "ラリーの進捗を見る", rally_path, class: "button button-secondary" if logged_in? && respond_to?(:rally_path) %>
+  </div>
+</section>
 
-<% if logged_in? %>
-  <p>ようこそ、<strong><%= current_user.name %></strong> さん！</p>
-  <%# ログアウト用の DELETE リクエスト送信ボタン %>
-  <%= button_to "別の名前でやり直す（ログアウト）", session_path, method: :delete %>
-<% else %>
-  <p>スタンプラリーを始めるには、ニックネームまたは班名を入力してください。</p>
-  <%# 簡易ログインフォーム（POST /session） %>
-  <%= form_with url: session_path, method: :post do |form| %>
-    <%= form.label :name, "ニックネーム／班名" %>
-    <%= form.text_field :name, placeholder: "例：3年1組 1班" %>
-    <%= form.submit "参加する" %>
+<section class="panel">
+  <h2>スタンプラリーへの参加</h2>
+  <% if logged_in? %>
+    <p>ようこそ、<strong><%= current_user.name %></strong> さん！</p>
+    <%= button_to "別の名前でやり直す（ログアウト）", session_path, method: :delete, class: "button button-secondary" %>
+  <% else %>
+    <p>ニックネームまたは班名を入力してください。</p>
+    <%= form_with url: session_path, method: :post, class: "join-form" do |form| %>
+      <%= form.label :name, "ニックネーム／班名" %>
+      <%= form.text_field :name, placeholder: "例：3年1組 1班", required: true, maxlength: 50 %>
+      <%= form.submit "参加する", class: "button" %>
+    <% end %>
   <% end %>
-<% end %>
+</section>

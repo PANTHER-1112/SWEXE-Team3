@@ -13,14 +13,15 @@ class RalliesControllerTest < ActionDispatch::IntegrationTest
     get rally_url
 
     assert_response :success
-    assert_match "獲得数：1 / 2", response.body
-    assert_match "残り 1 か所", response.body
     assert_match "達成率 50%", response.body
-    assert_no_match "全施設のスタンプを獲得しました！", response.body
+    assert_select ".progress-stats div", text: /全施設\s*2件/, count: 1
+    assert_select ".progress-stats div", text: /獲得済み\s*1件/, count: 1
+    assert_select ".progress-stats div", text: /あと\s*1件/, count: 1
+    assert_no_match "全施設のスタンプを集めました！", response.body
 
-    assert_select "li", text: /#{Regexp.escape(facilities(:one).name)}.*スタンプ獲得済み/m, count: 1
+    assert_select "li", text: /#{Regexp.escape(facilities(:one).name)}.*獲得済み/m, count: 1
     assert_select "li", text: /#{Regexp.escape(facilities(:two).name)}.*未獲得/m, count: 1
-    assert_select "li", text: /#{Regexp.escape(facilities(:two).name)}.*スタンプ獲得済み/m, count: 0
+    assert_select "li", text: /#{Regexp.escape(facilities(:two).name)}.*獲得済み/m, count: 0
   end
 
   test "全施設のスタンプを獲得済みの場合に達成率100%と全達成メッセージが表示されること" do
@@ -33,10 +34,11 @@ class RalliesControllerTest < ActionDispatch::IntegrationTest
     get rally_url
 
     assert_response :success
-    assert_match "獲得数：2 / 2", response.body
-    assert_match "残り 0 か所", response.body
     assert_match "達成率 100%", response.body
-    assert_match "全施設のスタンプを獲得しました！", response.body
+    assert_select ".progress-stats div", text: /全施設\s*2件/, count: 1
+    assert_select ".progress-stats div", text: /獲得済み\s*2件/, count: 1
+    assert_select ".progress-stats div", text: /あと\s*0件/, count: 1
+    assert_match "全施設のスタンプを集めました！", response.body
   end
 
   test "スタンプ未獲得の新規ユーザーでも0件・達成率0%で正常に表示されること" do
@@ -44,8 +46,10 @@ class RalliesControllerTest < ActionDispatch::IntegrationTest
     get rally_url
 
     assert_response :success
-    assert_match "獲得数：0 / 2", response.body
-    assert_match "残り 2 か所", response.body
     assert_match "達成率 0%", response.body
+    assert_select ".progress-stats div", text: /全施設\s*2件/, count: 1
+    assert_select ".progress-stats div", text: /獲得済み\s*0件/, count: 1
+    assert_select ".progress-stats div", text: /あと\s*2件/, count: 1
+    assert_no_match "全施設のスタンプを集めました！", response.body
   end
 end
