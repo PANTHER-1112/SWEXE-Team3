@@ -9,6 +9,7 @@
     <p>ステータス：スタンプ獲得済み</p>
   <% else %>
     <p>ステータス：未獲得</p>
+    <%= button_to "スタンプ獲得", facility_stamp_log_path(@facility), method: :post %>
   <% end %>
 <% else %>
   <p>スタンプを集めるにはトップ画面からニックネームを入力してください。</p>
