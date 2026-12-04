@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title><%= content_for(:title) || "Swexe Team3" %></title>
+    <title><%= content_for(:title) || "まちの防災ラリー" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Swexe Team3">
@@ -29,6 +29,7 @@
         <%= link_to "まちの防災ラリー", root_path, class: "site-name" %>
         <nav aria-label="メインメニュー">
           <%= link_to "施設一覧", facilities_path %>
+          <%= link_to "防災マップ", map_path if respond_to?(:map_path) %>
           <%= link_to "進捗", rally_path if logged_in? && respond_to?(:rally_path) %>
         </nav>
       </div>
