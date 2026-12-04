@@ -1,0 +1,51 @@
+<% content_for :title, "災害別防災マップ | まちの防災ラリー" %>
+<% selected_type = @selected_disaster_type.presence || "すべて" %>
+<% disaster_types = ["すべて", *Array(@disaster_types)].uniq %>
+
+<section class="hazard-map-page">
+  <h1>新飯塚周辺の防災マップ</h1>
+  <p>災害の種類を選んで、地図や一覧から施設を見てみよう。</p>
+
+  <%= form_with url: map_path, method: :get, class: "hazard-map-filter" do |form| %>
+    <div>
+      <%= form.label :disaster_type, "災害の種類" %>
+      <%= form.select :disaster_type, options_for_select(disaster_types, selected_type) %>
+    </div>
+    <%= form.submit "絞り込む" %>
+  <% end %>
+
+  <figure class="hazard-map-figure">
+    <div class="hazard-map-canvas">
+      <%= image_tag "hazard_map.png", alt: "新飯塚駅と立岩・鯰田周辺の地図", width: 880, height: 1000 %>
+      <% @map_pins.each_with_index do |pin, index| %>
+        <% marker = (index + 1).to_s %>
+        <% status = pin.stamped ? "（スタンプ獲得済み）" : "" %>
+        <%= link_to marker, facility_path(pin.facility_id),
+            class: class_names("hazard-map-pin", "hazard-map-pin-earned": pin.stamped),
+            style: "left: #{pin.map_x}%; top: #{pin.map_y}%",
+            aria: { label: "#{pin.name}#{status}" } %>
+      <% end %>
+    </div>
+    <figcaption>
+      出典：<%= link_to "国土地理院の地理院タイル（淡色地図）", "https://maps.gsi.go.jp/development/ichiran.html" %>を切り出して掲載
+    </figcaption>
+  </figure>
+
+  <h2>地図に表示した施設</h2>
+  <% if @map_pins.empty? %>
+    <p>この災害種別に当てはまる施設はありません。</p>
+  <% else %>
+    <ol class="hazard-map-facilities">
+      <% @map_pins.each do |pin| %>
+        <li>
+          <%= link_to pin.name, facility_path(pin.facility_id) %>
+          <span><%= pin.disaster_type %></span>
+          <% if pin.stamped %><strong>スタンプ獲得済み</strong><% end %>
+        </li>
+      <% end %>
+    </ol>
+  <% end %>
+
+  <p class="hazard-map-note">この地図は防災学習用です。実際の避難先は、<%= link_to "飯塚市の防災情報", "https://www.city.iizuka.lg.jp/site/bousai/2459.html" %>で確認してください。</p>
+  <p><%= link_to "防災施設一覧へ", facilities_path %></p>
+</section>
