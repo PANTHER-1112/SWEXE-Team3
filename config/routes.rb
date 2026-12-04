@@ -10,10 +10,13 @@ Rails.application.routes.draw do
 
   # 防災施設一覧・詳細
   resources :facilities, only: [ :index, :show ]
+
+  # スタンプラリー進捗画面
+  resource :rally, only: [ :show ]
+
   # --- Phase 2 以降で追加予定の共通ルーティング ---
   # resources :facilities, only: [ :index, :show ] do
   #   resource :stamp_log, only: [ :create ]
   # end
   # resource :map, only: [ :show ]
-  # resource :rally, only: [ :show ]
 end

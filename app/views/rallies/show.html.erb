@@ -1,0 +1,29 @@
+<h1>スタンプラリー進捗状況</h1>
+
+<p>
+  獲得数：<%= @progress[:stamped_count] %> / <%= @progress[:total_count] %>
+  （残り <%= @progress[:remaining_count] %> か所・達成率 <%= @progress[:completion_rate] %>%）
+</p>
+
+<% if @progress[:completed] %>
+  <p>全施設のスタンプを獲得しました！</p>
+<% end %>
+
+<ul>
+  <% @facilities.each do |facility| %>
+    <li>
+      <%= link_to facility.name, facility_path(facility) %>
+      （<%= facility.category.name %>／<%= facility.category.disaster_type %>）
+      <% if @stamped_facility_ids.include?(facility.id) %>
+        - スタンプ獲得済み
+      <% else %>
+        - 未獲得
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
+<p>
+  <%= link_to "防災施設一覧を見る", facilities_path %> |
+  <%= link_to "トップ画面へ戻る", root_path %>
+</p>
