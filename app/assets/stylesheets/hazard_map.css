@@ -1,0 +1,31 @@
+.hazard-map-page { max-width: 56rem; margin-inline: auto; padding: 1rem; }
+.hazard-map-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-block: 1rem; }
+.hazard-map-filter label { display: block; font-weight: 700; }
+.hazard-map-filter select, .hazard-map-filter input[type="submit"] { min-height: 2.75rem; font: inherit; padding: 0.45rem 0.75rem; }
+.hazard-map-filter input[type="submit"] { background: #075a50; color: #fff; border: 1px solid #075a50; border-radius: 0.4rem; cursor: pointer; }
+.hazard-map-figure { width: min(100%, 40rem); margin: 1rem 0; }
+.hazard-map-canvas { position: relative; border-radius: 0.65rem; background: #edf2ef; box-shadow: 0 0 0 1px #abbab4; }
+.hazard-map-canvas img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.hazard-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: clamp(1.75rem, 7vw, 2.75rem);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0008;
+  background: #134d72;
+  color: #fff;
+  font-weight: 750;
+  text-decoration: none;
+}
+.hazard-map-pin-earned { background: #075a50; border-style: double; border-width: 4px; }
+.hazard-map-pin:focus-visible, .hazard-map-pin:hover { z-index: 1; outline: 3px solid #8a4600; outline-offset: 2px; color: #fff; }
+.hazard-map-figure figcaption { margin-top: 0.5rem; font-size: 0.875rem; }
+.hazard-map-facilities { padding-inline-start: 1.75rem; }
+.hazard-map-facilities li { padding-block: 0.35rem; }
+.hazard-map-facilities span, .hazard-map-facilities strong { margin-inline-start: 0.5rem; }
+.hazard-map-note { font-size: 0.9rem; }
