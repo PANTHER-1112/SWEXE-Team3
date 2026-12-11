@@ -16,6 +16,6 @@ Rails.application.routes.draw do
   # スタンプラリー進捗画面
   resource :rally, only: [ :show ]
 
-  # --- Phase 2 以降で追加予定の共通ルーティング ---
-  # resource :map, only: [ :show ]
+  # 災害別防災マップ画面
+  resource :map, only: [ :show ]
 end
