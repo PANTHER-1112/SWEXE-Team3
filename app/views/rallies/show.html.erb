@@ -1,13 +1,16 @@
 <% content_for :title, "スタンプラリーの進捗 | まちの防災ラリー" %>
-<h1>スタンプラリーの進捗</h1>
+<section class="panel expedition-hero">
+  <h1>スタンプラリーの進捗</h1>
+  <p>訪れた施設のスタンプを、スタンプ帳で見てみよう。</p>
+</section>
 
-<section class="panel" aria-labelledby="progress-heading">
+<section class="panel stamp-book" aria-labelledby="progress-heading">
   <h2 id="progress-heading">達成率 <%= @progress.fetch(:completion_rate) %>%</h2>
   <progress value="<%= @progress.fetch(:completion_rate) %>" max="100" aria-labelledby="progress-heading"></progress>
   <dl class="progress-stats">
-    <div><dt>全施設</dt><dd><%= @progress.fetch(:total_count) %>件</dd></div>
-    <div><dt>獲得済み</dt><dd><%= @progress.fetch(:stamped_count) %>件</dd></div>
-    <div><dt>あと</dt><dd><%= @progress.fetch(:remaining_count) %>件</dd></div>
+    <div class="stamp-stat-earned"><dt>獲得済み</dt><dd><%= @progress.fetch(:stamped_count) %>件</dd></div>
+    <div class="stamp-stat-remaining"><dt>あと</dt><dd><%= @progress.fetch(:remaining_count) %>件</dd></div>
+    <div class="stamp-stat-total"><dt>全施設</dt><dd><%= @progress.fetch(:total_count) %>件</dd></div>
   </dl>
   <% if @progress.fetch(:completed) %>
     <p class="badge badge-earned">全施設のスタンプを集めました！</p>
@@ -21,9 +24,10 @@
   <% else %>
     <ul class="card-list">
       <% @facilities.each do |facility| %>
-        <li class="panel facility-card">
+        <% stamped = @stamped_facility_ids.include?(facility.id) %>
+        <li class="<%= class_names("panel facility-card stamp-card", "stamp-card-earned": stamped) %>">
           <h3><%= link_to facility.name, facility_path(facility) %></h3>
-          <% if @stamped_facility_ids.include?(facility.id) %>
+          <% if stamped %>
             <span class="badge badge-earned">獲得済み</span>
           <% else %>
             <span class="badge">未獲得</span>
@@ -32,4 +36,5 @@
       <% end %>
     </ul>
   <% end %>
+  <%= link_to "防災施設をさがす", facilities_path, class: "button button-secondary" %>
 </section>
