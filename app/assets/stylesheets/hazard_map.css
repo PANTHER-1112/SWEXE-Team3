@@ -1,9 +1,9 @@
-.hazard-map-page { max-width: 56rem; margin-inline: auto; padding: 1rem; }
+.hazard-map-page { margin-inline: auto; }
+.hazard-map-layout { display: grid; gap: 1.25rem; align-items: start; margin-block: 1rem; }
 .hazard-map-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-block: 1rem; }
 .hazard-map-filter label { display: block; font-weight: 700; }
-.hazard-map-filter select, .hazard-map-filter input[type="submit"] { min-height: 2.75rem; font: inherit; padding: 0.45rem 0.75rem; }
-.hazard-map-filter input[type="submit"] { background: #075a50; color: #fff; border: 1px solid #075a50; border-radius: 0.4rem; cursor: pointer; }
-.hazard-map-figure { width: min(100%, 40rem); margin: 1rem 0; }
+.hazard-map-filter select { min-height: 2.75rem; font: inherit; padding: 0.45rem 0.75rem; border: 1px solid #748b84; border-radius: 0.5rem; background: #fff; }
+.hazard-map-figure { width: min(100%, 40rem); margin: 0; }
 .hazard-map-canvas { position: relative; border-radius: 0.65rem; background: #edf2ef; box-shadow: 0 0 0 1px #abbab4; }
 .hazard-map-canvas img { display: block; width: 100%; height: auto; border-radius: inherit; }
 .hazard-map-pin {
@@ -25,7 +25,35 @@
 .hazard-map-pin-earned { background: #075a50; border-style: double; border-width: 4px; }
 .hazard-map-pin:focus-visible, .hazard-map-pin:hover { z-index: 1; outline: 3px solid #8a4600; outline-offset: 2px; color: #fff; }
 .hazard-map-figure figcaption { margin-top: 0.5rem; font-size: 0.875rem; }
-.hazard-map-facilities { padding-inline-start: 1.75rem; }
-.hazard-map-facilities li { padding-block: 0.35rem; }
-.hazard-map-facilities span, .hazard-map-facilities strong { margin-inline-start: 0.5rem; }
+.hazard-map-facilities { display: grid; gap: 0.55rem; list-style: none; margin: 0; padding: 0; }
+.hazard-facility-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  background: #fff;
+  color: #172b31;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  text-decoration: none;
+}
+.hazard-facility-card:hover { background: #edf7f3; }
+.hazard-facility-name { display: block; margin-bottom: 0.2rem; color: var(--accent); }
+.hazard-facility-number {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #134d72;
+  color: #fff;
+  font-weight: 750;
+}
+.hazard-facility-earned { background: #075a50; }
 .hazard-map-note { font-size: 0.9rem; }
+
+@media (min-width: 58rem) {
+  .hazard-map-layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem); }
+}

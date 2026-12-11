@@ -1,14 +1,28 @@
-<section class="panel hero">
+<section class="panel expedition-hero">
   <h1>まちのインフラを知る防災学習アプリ</h1>
-  <p>地域の避難所や給水拠点を調べて、訪れた施設のスタンプを集めよう。</p>
-  <div class="actions">
-    <%= link_to "防災施設を見る", facilities_path, class: "button" %>
-    <%= link_to "災害別マップ", map_path, class: "button button-secondary" if respond_to?(:map_path) %>
-    <%= link_to "ラリーの進捗を見る", rally_path, class: "button button-secondary" if logged_in? && respond_to?(:rally_path) %>
-  </div>
+  <p>まちの防災探検に出かけよう。避難所や給水拠点を見つけたら、スタンプを集めよう！</p>
 </section>
 
-<section class="panel">
+<nav class="expedition-menu" aria-label="防災探検メニュー">
+  <% if respond_to?(:map_path) %>
+    <%= link_to map_path, class: "expedition-card expedition-card-map" do %>
+      <strong>地図で施設をさがす</strong>
+      <span>災害の種類を選んで、地図のピンを見てみよう。</span>
+    <% end %>
+  <% end %>
+  <%= link_to facilities_path, class: "expedition-card expedition-card-facilities" do %>
+    <strong>防災施設を見る</strong>
+    <span>まちの施設が、どんなときに役立つか調べよう。</span>
+  <% end %>
+  <% if respond_to?(:rally_path) %>
+    <%= link_to logged_in? ? rally_path : "#join-rally", class: "expedition-card expedition-card-rally" do %>
+      <strong>スタンプ帳を見る</strong>
+      <span><%= logged_in? ? "集めたスタンプと、あと何か所かを見てみよう。" : "ニックネームか班名を入れて、スタンプ帳を開こう。" %></span>
+    <% end %>
+  <% end %>
+</nav>
+
+<section class="panel expedition-join" id="join-rally">
   <h2>スタンプラリーへの参加</h2>
   <% if logged_in? %>
     <p>ようこそ、<strong><%= current_user.name %></strong> さん！</p>
