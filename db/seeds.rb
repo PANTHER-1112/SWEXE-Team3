@@ -61,16 +61,18 @@ ActiveRecord::Base.transaction do
     facility.save!
   end
 
-  # 旧仮施設のみを対象とし、関連する仮スタンプ履歴ごと安全に削除する
-  legacy_facility_names = [
-    "第一小学校　耐震避難所",
-    "市民防災センター",
-    "中央給水拠点",
-    "排水ポンプ場",
-    "北山　砂防ダム",
-    "高台コミュニティセンター"
+  # 旧仮施設（施設名と住所の組み合わせ）のみを対象とし、関連する仮スタンプ履歴ごと安全に削除する
+  legacy_facilities = [
+    { name: "第一小学校　耐震避難所", address: "山口県美祢市◯◯町A-1" },
+    { name: "市民防災センター", address: "山口県美祢市◯◯町B-2" },
+    { name: "中央給水拠点", address: "山口県美祢市◯✕町C-3" },
+    { name: "排水ポンプ場", address: "山口県美祢市◯✕町D-4" },
+    { name: "北山　砂防ダム", address: "山口県美祢市✕◯町E-5" },
+    { name: "高台コミュニティセンター", address: "山口県美祢市✕◯町F-6" }
   ]
-  Facility.where(name: legacy_facility_names).destroy_all
+  legacy_facilities.each do |attrs|
+    Facility.where(name: attrs[:name], address: attrs[:address]).destroy_all
+  end
 end
 
 puts "Seed完了：Category=#{Category.count}件、Facility=#{Facility.count}件"
