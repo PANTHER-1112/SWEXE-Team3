@@ -61,8 +61,16 @@ ActiveRecord::Base.transaction do
     facility.save!
   end
 
-  facility_names = facilities_data.map { |attrs| attrs[:name] }
-  Facility.where.not(name: facility_names).destroy_all
+  # 旧仮施設のみを対象とし、関連する仮スタンプ履歴ごと安全に削除する
+  legacy_facility_names = [
+    "第一小学校　耐震避難所",
+    "市民防災センター",
+    "中央給水拠点",
+    "排水ポンプ場",
+    "北山　砂防ダム",
+    "高台コミュニティセンター"
+  ]
+  Facility.where(name: legacy_facility_names).destroy_all
 end
 
 puts "Seed完了：Category=#{Category.count}件、Facility=#{Facility.count}件"
