@@ -129,7 +129,7 @@ erDiagram
 
 ## 7. 起動・テスト・本番デプロイ
 
-- **公開 URL（Render）**：`（デプロイ完了後に追記）`
+- **公開 URL（Render）**：https://swexe-l5-1kc4.onrender.com/
 - **ローカル起動手順（PostgreSQL 環境）**：
   ```bash
   bundle install
