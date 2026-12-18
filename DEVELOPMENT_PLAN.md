@@ -127,26 +127,26 @@
   - [x] `SessionsController` と `ApplicationController#current_user` 実装
   - [x] 共通ルーティング（`config/routes.rb`）の雛形を `main` にマージ
 - **メンバーB**：
-  - [ ] 対象エリアの静的マップ画像を用意し、`app/assets/images/hazard_map.png` として配置
-  - [ ] 画像上で主要施設（5〜8か所目安）の `(map_x, map_y)` パーセント座標を計測し、施設説明文（子ども向け）とともにリスト化してメンバーAへ共有（`db/seeds.rb` 用）
-  - [ ] 各画面の HTML 構造とクラス名を設計
+  - [x] 対象エリアの静的マップ画像を用意し、`app/assets/images/hazard_map.png` として配置
+  - [x] 画像上で主要施設（5〜8か所目安）の `(map_x, map_y)` パーセント座標を計測し、施設説明文（子ども向け）とともにリスト化してメンバーAへ共有（`db/seeds.rb` 用）
+  - [x] 各画面の HTML 構造とクラス名を設計
 
 ### Phase 2：並行実装＆各自での独立テスト
 - **メンバーA**：
-  - [ ] メンバーBから受け取った施設リスト・座標をもとに `db/seeds.rb` を完成させ、`bin/rails db:seed` 実行
-  - [ ] `FacilitiesController`, `MapsController`, `StampLogsController`, `RalliesController` 実装（最初は簡易ビューで動作確認）
-  - [ ] `test/models/*_test.rb` および `test/controllers/*_test.rb` を作成し、`bin/rails test` を全件パスさせる
+  - [x] メンバーBから受け取った施設リスト・座標をもとに `db/seeds.rb` を完成させ、`bin/rails db:seed` 実行
+  - [x] `FacilitiesController`, `MapsController`, `StampLogsController`, `RalliesController` 実装（最初は簡易ビューで動作確認）
+  - [x] `test/models/*_test.rb` および `test/controllers/*_test.rb` を作成し、`bin/rails test` を全件パスさせる
 - **メンバーB**：
   - [x] `app/services/stamp_progress_calculator.rb` と単体テストを作成し、`ruby test/services/stamp_progress_calculator_test.rb` で検証
-  - [ ] `app/services/map_pin_builder.rb` と単体テストを作成し、`ruby test/services/map_pin_builder_test.rb` で検証
-  - [ ] `app/services/facility_filter.rb` と単体テストを作成し、`ruby test/services/facility_filter_test.rb` で検証
-  - [ ] ERB ビュー（`layouts/application.html.erb`, `tops/`, `facilities/`, `maps/`, `rallies/`）および `application.css` を実装
+  - [x] `app/services/map_pin_builder.rb` と単体テストを作成し、`ruby test/services/map_pin_builder_test.rb` で検証
+  - [x] `app/services/facility_filter.rb` と単体テストを作成し、`ruby test/services/facility_filter_test.rb` で検証
+  - [x] ERB ビュー（`layouts/application.html.erb`, `tops/`, `facilities/`, `maps/`, `rallies/`）および `application.css` を実装
 
 ### Phase 3：結合・オンライン確認・仕上げ
 - **メンバーA**：
-  - [ ] メンバーBの PR（`services/`, `views/`, `assets/`）を `main` に取り込み、コントローラと接続
-  - [ ] ローカル PostgreSQL 上で `bin/rails test` および `bin/rubocop` を実行して全パスを確認
-  - [ ] オンライン環境への反映（デプロイ）
+  - [x] メンバーBの PR（`services/`, `views/`, `assets/`）を `main` に取り込み、コントローラと接続
+  - [x] ローカル PostgreSQL 上で `bin/rails test` および `bin/rubocop` を実行して全パスを確認
+  - [x] オンライン環境への反映（デプロイ）
 - **メンバーB**：
   - [ ] オンライン環境上で全画面遷移・マップピンの位置ズレ・レスポンシブ表示・スタンプチェックインの挙動を目視確認
   - [ ] ズレや文言修正があれば CSS / `seeds.rb` 座標値を調整依頼

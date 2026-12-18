@@ -122,3 +122,27 @@ erDiagram
 
 ## 6. 開発タスク分担・テスト方針
 詳細な共通基盤の定義、独立テスト可能なモジュール分割、2人でのタスク分担については [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) を参照してください。
+
+---
+
+---
+
+## 7. 起動・テスト・本番デプロイ
+
+- **公開 URL（Render）**：https://swexe-l5-1kc4.onrender.com/
+- **ローカル起動手順（PostgreSQL 環境）**：
+  ```bash
+  bundle install
+  bin/rails db:prepare   # DB 作成・マイグレーション・初期データ投入（新飯塚 5 施設）
+  bin/rails server
+  ```
+- **テスト・静的チェック**：
+  ```bash
+  bin/rails test         # モデル・コントローラ含む全テスト（要 PostgreSQL）
+  bin/rubocop            # コードスタイルチェック
+  ```
+- **関連ドキュメント**：
+  - 開発分担・インターフェース規約：[DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)
+  - 新飯塚エリア施設データ・座標定義：[design/shin-iizuka-map.md](design/shin-iizuka-map.md)
+  - Render デプロイ手順書：[docs/render-deploy-checklist.md](docs/render-deploy-checklist.md)
+  - 本番単一 DB 設計記録：[docs/adr/0001-production-single-db-solid-adapters.md](docs/adr/0001-production-single-db-solid-adapters.md)
